@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali! 🪔</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Styling Starts --- */
+
+        /* Basic setup */
+        :root {
+            --primary-color: #000; /* Golden color */
+            --secondary-color: #000;
+            --dark-bg: #1a0000;
+            --text-color: #ffffff;
+            --new-bg-color-1: #0a0116; /* Deep purple/blue */
+            --new-bg-color-2: #2e0a4f; /* Darker purple */
+            --new-bg-color-3: #4d0f7a; /* Even darker purple */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url(background.png);
+            background-position: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+          
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Animated sparkles for a festive background - MORE NOW */
+        .sparkle {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: sparkle-animation 2s linear infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px white, 0 0 20px white, 0 0 30px var(--primary-color);
+        }
+
+        @keyframes sparkle-animation {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* --- FIRECRACKER ANIMATION --- */
+        .firecracker {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none; /* Make sure it doesn't interfere with clicks */
+            animation: firecracker-burst 1.5s ease-out forwards;
+        }
+
+        @keyframes firecracker-burst {
+            0% {
+                transform: translate(0, 0) scale(0.5);
+                opacity: 1;
+                box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+            }
+            20% {
+                transform: translate(var(--dx), var(--dy)) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+                box-shadow: 0 0 0 var(--primary-color);
+            }
+        }
+
+
+        /* Main container to center the content */
+        .container {
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.5s ease-in-out;
+            z-index: 10; /* Ensure container is above background animations */
+            position: relative;
+        }
+
+        /* First screen where the name will be asked */
+        #entryScreen h1 {
+            font-family: 'Lobster', cursive;
+            font-size: 3rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+            margin-bottom: 10px;
+        }
+
+        #entryScreen p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #eee;
+        }
+
+        #nameInput {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid var(--primary-color);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #nameInput:focus {
+            box-shadow: 0 0 15px var(--primary-color);
+            background: rgba(48, 7, 255, 0.1);
+        }
+
+        #submitBtn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #380c60;
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 60, 255, 0.4);
+        }
+
+        #submitBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(4, 0, 255, 0.6);
+        }
+
+        #wishScreen {
+            display: none; /* Hidden initially */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #wishMessage {
+            font-family: 'Lobster', cursive;
+            font-size: 2.5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .diwali-photo {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 25px var(--primary-color);
+            border: 3px solid var(--primary-color);
+        }
+
+        #wishQuote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #ddd;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* --- Slideshow CSS --- */
+        .slideshow-container {
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            margin: auto;
+            margin-bottom: 20px;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1; /* Ensure arrows are clickable */
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        /* Fading animation for slides */
+        .fade-anim {
+            animation-name: fade-anim;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade-anim {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        /* For main fadeIn animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Animation for input error */
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+          10%, 90% { transform: translate3d(-1px, 0, 0); }
+          20%, 80% { transform: translate3d(2px, 0, 0); }
+          30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+          40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* --- NEW: Footer Styling --- */
+        #siteFooter {
+            position: absolute;
+            bottom: 20px; /* 20px from the bottom */
+            width: 100%;
+            text-align: center;
+            color: #f0f0f0; /* Light, soft white */
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem; /* Discreet size */
+            letter-spacing: 1px; /* A bit elegant */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 1.5s ease-in-out 1s; /* Fade in, with 1s delay */
+            pointer-events: none; /* Won't block anything */
+        }
+
+        #siteFooter.visible {
+            opacity: 0.7; /* Make it visible, but slightly transparent */
+        }
+
+    </style>
+</head>
+<body>
+    
+    <audio id="diwaliSong" loop>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div id="entryScreen">
+            <h1>Happy Diwali</h1>
+            <p>🪔 Enter your name to see the magic 🪔</p>
+            <input type="text" id="nameInput" placeholder="Enter your name here..." autocomplete="off">
+            <button id="submitBtn">See Wish</button>
+        </div>
+
+        <div id="wishScreen">
+            <h2 id="wishMessage"></h2>
+            
+            <div class="slideshow-container">
+                <div class="slide fade-anim">
+                    <img src="img1.jpg" alt="Batch Mate 1" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img2.jpg" alt="Batch Mate 2" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img3.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img4.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img5.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img6.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img7.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img8.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img9.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+                <div class="slide fade-anim">
+                    <img src="img10.jpg" alt="Batch Mate 3" class="diwali-photo">
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+
+            <p id="wishQuote">"May this festival of lights fill your life with joy, prosperity, and happiness."</p>
+        </div>
+    </div>
+    
+    <footer id="siteFooter">
+        Made with ❤️ by Sahar Jamal
+    </footer>
+    
+    <script>
+        // --- JavaScript Starts ---
+
+        // Selecting HTML elements
+        const entryScreen = document.getElementById('entryScreen');
+        const wishScreen = document.getElementById('wishScreen');
+        const submitBtn = document.getElementById('submitBtn');
+        const nameInput = document.getElementById('nameInput');
+        const wishMessage = document.getElementById('wishMessage');
+        const mainContainer = document.getElementById('mainContainer');
+
+        let slideIndex = 1;
+        let slideshowInterval;
+
+        // This function will run on button click
+        submitBtn.addEventListener('click', () => {
+            const userName = nameInput.value.trim();
+
+            if (userName) {
+                wishMessage.textContent = `Happy Diwali, ${userName}!`;
+                entryScreen.style.display = 'none';
+                wishScreen.style.display = 'flex';
+                playDiwaliMelody();
+                startSlideshow();
+                startFirecrackerRain(); 
+                document.getElementById('siteFooter').classList.add('visible'); /* NEW: Show the footer */
+            } else {
+                nameInput.classList.add('shake');
+                setTimeout(() => {
+                    nameInput.classList.remove('shake');
+                }, 500);
+            }
+        });
+
+        // NEW function to play your music file
+        function playDiwaliMelody() {
+            const song = document.getElementById('diwaliSong');
+            const promise = song.play();
+
+            if (promise !== undefined) {
+                promise.catch(error => {
+                    console.error("Music playback failed:", error);
+                    // Autoplay was prevented.
+                });
+            }
+        }
+
+        // --- Slideshow JavaScript ---
+        function startSlideshow() {
+            showSlides(slideIndex);
+            clearInterval(slideshowInterval);
+            slideshowInterval = setInterval(() => {
+                plusSlides(1);
+            }, 3000); 
+        }
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex-1].style.display = "block";
+        }
+
+        // To create MORE sparkles in the background
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            const size = Math.random() * 5 + 2;
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${Math.random() * 100}vw`;
+            sparkle.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            sparkle.style.animationDelay = `${Math.random() * 2}s`;
+            document.body.appendChild(sparkle);
+            setTimeout(() => {
+                sparkle.remove();
+            }, 5000);
+        }
+        setInterval(createSparkle, 100);
+
+        // --- FIRECRACKER JS ---
+        function createFirecracker(x, y) {
+            const cracker = document.createElement('div');
+            cracker.classList.add('firecracker');
+            cracker.style.left = `${x}px`;
+            cracker.style.top = `${y}px`;
+
+            const dx = (Math.random() - 0.5) * 200;
+            const dy = (Math.random() - 0.5) * 200;
+            cracker.style.setProperty('--dx', `${dx}px`);
+            cracker.style.setProperty('--dy', `${dy}px`);
+
+            document.body.appendChild(cracker);
+
+            setTimeout(() => {
+                cracker.remove();
+            }, 1500);
+        }
+
+        function startFirecrackerRain() {
+            for (let i = 0; i < 5; i++) {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createFirecracker(x, y);
+            }
+            setTimeout(startFirecrackerRain, 2000);
+        }
+
+    </script>
+</body>
+</html>
